@@ -5,6 +5,11 @@
   "entrada_pct_padrao": 30,
   "max_parcelas": 5,
   "titulo_planilha": "Controle Parcelamentos — Cobrança",
-  "squads": ["Over 90", "IRPF"],
-  "produtos": ["Over 90", "IR"]
+  "squads": ["Over 90", "Early Stage", "IRPF"],
+  "produtos": ["Empréstimo", "IR", "Over 90"],
+  "produto_padrao": "IR",
+  "produto_por_agente": [
+    {"contem": "douglas", "produto": "Empréstimo"},
+    {"contem": "marina", "produto": "Empréstimo"}
+  ]
 }

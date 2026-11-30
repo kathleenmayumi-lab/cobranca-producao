@@ -39,6 +39,7 @@ from src.parcelamentos import (
     load_acordos,
     load_config,
     normalizar_cpf,
+    normalizar_produto,
     spreadsheet_configured,
 )
 from src.wpp_loader import _api_retry, _clean_cell
@@ -175,11 +176,7 @@ def build_acordo_from_row(row: dict[str, str], *, today: date | None = None) -> 
     # Formalização = data do acordo; parcelas = dia fixo da planilha, +1 mês após a entrada, depois mensal
     venc_final = _parcelas_vencimentos(data_entrada, dia_venc, n_parcelas)
 
-    produto = _get(row, "Produto") or "IR"
-    if produto.upper() == "EP":
-        produto = "EP"
-    elif produto.upper() in {"IR", "IRPF"}:
-        produto = "IR"
+    produto = normalizar_produto(_get(row, "Produto") or "IR") or "IR"
 
     agente = _get(row, "Agente") or "Importado"
     cpf = _cpf_import(_get(row, "CPF"))

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import unicodedata
 from datetime import date, datetime
 from pathlib import Path
@@ -24,6 +25,28 @@ CONTRACT_HEADER_HINTS = (
     "numero contrato",
     "n° contrato",
 )
+
+
+def _clean_cell(value: Any) -> str:
+    if value is None:
+        return ""
+    return str(value).replace("\u00a0", " ").strip()
+
+
+def _api_retry(fn: Any, attempts: int = 4, base_delay: float = 1.5):
+    """Repete leitura/escrita no Sheets quando a API falha de forma transitória."""
+    last: Exception | None = None
+    for attempt in range(max(attempts, 1)):
+        try:
+            return fn()
+        except Exception as exc:
+            last = exc
+            if attempt >= attempts - 1:
+                raise
+            time.sleep(base_delay * (attempt + 1))
+    if last:
+        raise last
+    raise RuntimeError("chamada vazia")
 
 
 def _normalize_text(value: str) -> str:
