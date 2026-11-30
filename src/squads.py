@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from src.agent_aliases import display_agent_name
+
 SQUADS_PATH = Path(__file__).resolve().parent.parent / "config" / "squads.json"
 
 
@@ -14,11 +16,11 @@ def _normalize_name(name: str) -> str:
 
 
 def agent_matches(agent: str, patterns: list[str]) -> bool:
-    normalized = _normalize_name(agent)
+    normalized = _normalize_name(display_agent_name(agent))
     if not normalized:
         return False
     for pattern in patterns:
-        target = _normalize_name(pattern)
+        target = _normalize_name(display_agent_name(pattern))
         if not target:
             continue
         if normalized == target or normalized.startswith(f"{target} "):

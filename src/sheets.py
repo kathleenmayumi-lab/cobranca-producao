@@ -9,6 +9,7 @@ import gspread
 from dotenv import load_dotenv
 from google.oauth2.service_account import Credentials
 
+from src.agent_aliases import alias_summary_for_display, display_agent_name
 from src.sheet_styles import style_cpc_matrix, style_cpc_por_tipo, style_detail_table, style_resumo
 
 load_dotenv()
@@ -49,7 +50,7 @@ def _build_cpc_by_type_rows(summary: dict[str, Any]) -> list[list[Any]]:
         rows.append([qualification])
         rows.append(["Agente", "Ligações"])
         if agent_counts:
-            rows.extend([[agent, count] for agent, count in agent_counts])
+            rows.extend([[display_agent_name(agent), count] for agent, count in agent_counts])
         else:
             rows.append(["—", 0])
         rows.append(["TOTAL", total])
@@ -71,8 +72,9 @@ def _build_cpc_matrix_rows(summary: dict[str, Any]) -> list[list[Any]]:
 
     for qualification, agent_counts in cpc_by_type.items():
         for agent, count in agent_counts:
-            matrix.setdefault(agent, {})[qualification] = count
-            agent_totals[agent] = agent_totals.get(agent, 0) + count
+            shown = display_agent_name(agent)
+            matrix.setdefault(shown, {})[qualification] = matrix.get(shown, {}).get(qualification, 0) + count
+            agent_totals[shown] = agent_totals.get(shown, 0) + count
             qual_totals[qualification] = qual_totals.get(qualification, 0) + count
 
     agents = sorted(agent_totals.keys(), key=lambda name: (-agent_totals[name], name))
@@ -101,6 +103,7 @@ def _reversion_rate(cpc: int, acordos: int) -> str:
 
 def update_dashboard(summary: dict[str, Any]) -> str:
     """Escreve resumo e detalhes na planilha."""
+    summary = alias_summary_for_display(summary) or summary
     sheet_id = os.getenv("GOOGLE_SHEETS_ID", "").strip()
     client = _client()
     spreadsheet = client.open_by_key(sheet_id)
@@ -156,12 +159,12 @@ def update_dashboard(summary: dict[str, Any]) -> str:
                 for row in agent_stats
                 for agent, cpc, acordos in [
                     (
-                        row["agent"],
+                        display_agent_name(row["agent"]),
                         row["cpc"],
                         row["acordos"],
                     )
                     if isinstance(row, dict)
-                    else (row[0], row[1], row[2])
+                    else (display_agent_name(row[0]), row[1], row[2])
                 ]
             ],
             [],
@@ -176,7 +179,7 @@ def update_dashboard(summary: dict[str, Any]) -> str:
             ["Agente", "Nº Contrato", "Finalização", "Data/Hora", "Campanha", "Telefone"],
             *[
                 [
-                    row["agent_name"],
+                    display_agent_name(row["agent_name"]),
                     row["contract_number"],
                     row["qualification_name"],
                     row["call_date"],
@@ -195,7 +198,7 @@ def update_dashboard(summary: dict[str, Any]) -> str:
             ["Agente", "Nº Contrato", "Finalização", "Data/Hora", "Campanha", "Telefone"],
             *[
                 [
-                    row["agent_name"],
+                    display_agent_name(row["agent_name"]),
                     row["contract_number"],
                     row["qualification_name"],
                     row["call_date"],

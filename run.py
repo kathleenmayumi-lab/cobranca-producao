@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 
 load_dotenv(ROOT / ".env")
 
+from src.agent_aliases import alias_summary_for_display
 from src.api_3cplus import aggregate_production, fetch_calls_for_day
 from src.csv_loader import load_calls_from_config
 from src.snapshot import build_cloud_snapshot_payload, save_snapshot
@@ -56,6 +57,7 @@ def main() -> int:
 
     summary = aggregate_production(calls)
     summary, wpp_warnings = apply_wpp_to_summary(summary)
+    summary = alias_summary_for_display(summary) or summary
     print(f"  CPC: {summary['total_cpc']}")
     print(f"  Produção discador: {summary.get('total_production_discador', summary['total_production'])}")
     print(f"  Produção WPP (Early Stage): {summary.get('total_wpp_production', 0)}")

@@ -18,6 +18,7 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 
 from run import load_calls
+from src.agent_aliases import alias_summary_for_display, display_agent_name
 from src.api_3cplus import aggregate_production
 from datetime import date
 
@@ -219,7 +220,7 @@ def _share_chart(df: pd.DataFrame, squad: str = "Todos", *, show_wpp: bool = Fal
 
     top = active.head(8)
     others = int(active[value_col].iloc[8:].sum()) if len(active) > 8 else 0
-    labels = list(top["Agente"])
+    labels = [display_agent_name(name) for name in top["Agente"]]
     values = list(top[value_col])
     if others > 0:
         labels.append("Outros")
@@ -258,18 +259,6 @@ def _share_chart(df: pd.DataFrame, squad: str = "Todos", *, show_wpp: bool = Fal
     return _finalize_chart(fig)
 
 
-def _short_agent_label(name: str, *, max_len: int = 26) -> str:
-    label = str(name or "").strip()
-    if len(label) <= max_len:
-        return label
-    parts = label.split()
-    if len(parts) >= 2:
-        short = f"{parts[0]} {parts[-1][0]}."
-        if len(short) <= max_len:
-            return short
-    return label[: max_len - 1] + "…"
-
-
 def _reversion_chart(df: pd.DataFrame, squad: str = "Todos") -> go.Figure:
     """Barras horizontais — eficiência de reversão por agente."""
     chart = df[df["CPC"] >= 3].copy()
@@ -280,8 +269,8 @@ def _reversion_chart(df: pd.DataFrame, squad: str = "Todos") -> go.Figure:
         return go.Figure()
 
     values = chart["% Reversão"].astype(float).tolist()
-    agents_full = chart["Agente"].tolist()
-    agents = [_short_agent_label(name) for name in agents_full]
+    agents_full = [display_agent_name(name) for name in chart["Agente"].tolist()]
+    agents = agents_full
     cpcs = chart["CPC"].astype(int).tolist()
     acordos_col = "Acordos discador" if "Acordos discador" in chart.columns else "Acordos"
     acordos = chart[acordos_col].astype(int).tolist()
@@ -366,8 +355,8 @@ def _wpp_repr_chart(df: pd.DataFrame, squad: str = "Todos") -> go.Figure:
         return go.Figure()
 
     values = chart["% Repr. WPP"].astype(float).tolist()
-    agents_full = chart["Agente"].tolist()
-    agents = [_short_agent_label(name) for name in agents_full]
+    agents_full = [display_agent_name(name) for name in chart["Agente"].tolist()]
+    agents = agents_full
     wpp_counts = chart["Acordos WPP"].astype(int).tolist()
     totals = chart["Total"].astype(int).tolist()
     xmax = min(100.0, max(max(values) * 1.2 + 10, 35.0))
@@ -761,7 +750,7 @@ def _squad_banner_html(squad: str, agent_names: set[str] | None) -> str:
         return (
             '<div class="squad-banner todos">Visão consolidada · todas as squads</div>'
         )
-    names = ", ".join(sorted(agent_names or []))
+    names = ", ".join(sorted(display_agent_name(name) for name in (agent_names or [])))
     css = _squad_banner_class(squad)
     return f'<div class="squad-banner {css}">Squad <strong>{squad}</strong> · {len(agent_names or [])} agente(s)<br><span style="font-weight:500;font-size:0.85rem">{names}</span></div>'
 
@@ -809,6 +798,7 @@ def _agents_df(summary: dict, *, show_wpp: bool = False) -> pd.DataFrame:
         )
     sort_cols = ["acordos_total", "acordos_discador", "cpc", "finalizadas"]
     df = df.sort_values(sort_cols, ascending=False)
+    df["agent"] = df["agent"].map(lambda name: display_agent_name(str(name)))
     rename = {
         "agent": "Agente",
         "finalizadas": "Ligações atendidas",
@@ -1005,6 +995,8 @@ def _prepare_details_df(rows: list) -> pd.DataFrame:
     }
     cols = [c for c in rename if c in df.columns]
     out = df[cols].rename(columns=rename)
+    if "Agente" in out.columns:
+        out["Agente"] = out["Agente"].map(lambda name: display_agent_name(str(name)))
     order = [
         "Agente",
         "Nº Contrato",
@@ -1031,12 +1023,12 @@ def _filter_details(df: pd.DataFrame, query: str) -> pd.DataFrame:
 def _agent_count_rows(agents) -> list[dict]:
     rows: list[dict[str, Any]] = []
     if isinstance(agents, dict):
-        return [{"Agente": agent, "Ligações": int(count)} for agent, count in agents.items()]
+        return [{"Agente": display_agent_name(agent), "Ligações": int(count)} for agent, count in agents.items()]
     for item in agents:
         if isinstance(item, dict):
-            rows.append({"Agente": item["agent"], "Ligações": int(item["count"])})
+            rows.append({"Agente": display_agent_name(item["agent"]), "Ligações": int(item["count"])})
         elif isinstance(item, (list, tuple)) and len(item) >= 2:
-            rows.append({"Agente": item[0], "Ligações": int(item[1])})
+            rows.append({"Agente": display_agent_name(item[0]), "Ligações": int(item[1])})
     return rows
 
 
@@ -1098,6 +1090,8 @@ def main() -> None:
 
     payload = fetch_data(refresh=refresh, mode=mode)
     base_summary = _finalize_summary(payload.get("summary"), mode)
+    if base_summary:
+        base_summary = alias_summary_for_display(base_summary)
     origin = payload["origin"]
     reload_error = payload.get("reload_error")
 
