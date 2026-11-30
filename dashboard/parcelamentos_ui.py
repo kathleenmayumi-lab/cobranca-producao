@@ -125,19 +125,13 @@ def _storage_banner() -> None:
         )
 
 
-def _produto_por_agente(agente: str) -> str:
-    nome = (agente or "").casefold()
-    if "douglas" in nome or "marina" in nome:
-        return "Over 90"
-    return "IR"
-
-
 def _render_novo_acordo() -> None:
     st.subheader("Novo acordo de parcelamento")
     st.caption(
-        "Campos: formalização, CPF, CCB, produto (automático pelo agente), data/valor entrada, "
-        "valor igual das demais parcelas, vencimento da 1ª parcela e agente. "
-        "Valor total = entrada + (parcelas × valor). Demais vencimentos: a cada 30 dias."
+        "Produto vem sugerido pelo agente e reconhece empréstimo: "
+        "Douglas e Marina → Empréstimo. Demais → IR. "
+        "EP, empréstimo e empréstimo pessoal também entram como Empréstimo. "
+        "Valor total = entrada + (parcelas × valor). Demais vencimentos: mês a mês."
     )
 
     agents = parc.list_agents()
@@ -150,12 +144,20 @@ def _render_novo_acordo() -> None:
             agente = st.selectbox("Agente *", options=agents)
         else:
             agente = st.text_input("Agente *")
-        produto = _produto_por_agente(str(agente))
-        st.text_input(
+        sugerido = parc.produto_por_agente(str(agente))
+        opcoes = parc.list_produtos()
+        if sugerido and sugerido not in opcoes:
+            opcoes = [sugerido, *opcoes]
+        if not opcoes:
+            opcoes = [parc.PRODUTO_EMPRESTIMO, parc.PRODUTO_IR]
+        idx = opcoes.index(sugerido) if sugerido in opcoes else 0
+        produto = st.selectbox(
             "Produto *",
-            value=produto,
-            disabled=True,
-            help="Douglas/Marina → Over 90 · demais → IR",
+            options=opcoes,
+            index=idx,
+            key=f"parc_produto_{agente}",
+            help="Sugestão automática. Douglas e Marina → Empréstimo. Demais → IR. "
+            "EP, empréstimo e empréstimo pessoal são reconhecidos como Empréstimo.",
         )
         formalizacao = st.date_input("Data de formalização *", value=date.today())
         cpf = st.text_input("CPF *", placeholder="000.000.000-00")
@@ -527,7 +529,10 @@ def _render_historico_alertas() -> None:
 
 
 def render_parcelamentos() -> None:
-    st.caption("Ferramenta aparte do painel de produção · uso: Over 90 e IRPF")
+    st.caption(
+        "Ferramenta aparte do painel de produção · produtos: Empréstimo, IR e Over 90. "
+        "Novo acordo sugere Empréstimo para Douglas e Marina."
+    )
     _storage_banner()
 
     tab_novo, tab_cob, tab_hist, tab_baixa = st.tabs(

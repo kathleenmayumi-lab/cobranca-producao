@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import unicodedata
 import uuid
 from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
@@ -111,11 +112,14 @@ PARCELAS_HEADERS = [
 ]
 
 PRODUTOS_PADRAO = (
-    "Early Stage",
+    "Empréstimo",
+    "IR",
     "Over 90",
-    "IRPF",
-    "Outro",
 )
+
+PRODUTO_EMPRESTIMO = "Empréstimo"
+PRODUTO_IR = "IR"
+PRODUTO_OVER_90 = "Over 90"
 
 
 def _money(value: Decimal | float | int | str) -> Decimal:
@@ -191,6 +195,52 @@ def list_produtos() -> list[str]:
     return list(PRODUTOS_PADRAO)
 
 
+def _fold_produto(value: Any) -> str:
+    text = unicodedata.normalize("NFKD", _clean_cell(value))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.casefold().replace("_", " ").replace("-", " ").replace(".", " ")
+    return " ".join(text.split())
+
+
+def normalizar_produto(value: Any) -> str:
+    """EP, empréstimo e empréstimo pessoal viram Empréstimo. IR/IRPF viram IR."""
+    folded = _fold_produto(value)
+    if not folded:
+        return ""
+    compact = folded.replace(" ", "")
+    if compact in {"ep", "emprestimo", "emprestimopessoal"} or "emprestimo" in folded.split():
+        return PRODUTO_EMPRESTIMO
+    if folded in {"ir", "irpf", "imposto de renda"} or compact in {"ir", "irpf"}:
+        return PRODUTO_IR
+    if compact == "over90" or folded == "over 90":
+        return PRODUTO_OVER_90
+    raw = _clean_cell(value)
+    for canon in list_produtos():
+        if _fold_produto(canon) == folded:
+            return canon
+    return raw
+
+
+def produto_por_agente(agente: str) -> str:
+    """Sugestão automática de produto. Douglas e Marina → Empréstimo. Demais → IR."""
+    nome = (agente or "").casefold()
+    cfg = load_config()
+    regras = cfg.get("produto_por_agente")
+    if not isinstance(regras, list) or not regras:
+        regras = [
+            {"contem": "douglas", "produto": PRODUTO_EMPRESTIMO},
+            {"contem": "marina", "produto": PRODUTO_EMPRESTIMO},
+        ]
+    for regra in regras:
+        if not isinstance(regra, dict):
+            continue
+        trecho = str(regra.get("contem") or "").casefold().strip()
+        if trecho and trecho in nome:
+            return normalizar_produto(regra.get("produto")) or PRODUTO_EMPRESTIMO
+    padrao = cfg.get("produto_padrao") or PRODUTO_IR
+    return normalizar_produto(padrao) or PRODUTO_IR
+
+
 def normalizar_cpf(value: Any) -> str:
     digits = "".join(ch for ch in _clean_cell(value) if ch.isdigit())
     return digits
@@ -213,7 +263,7 @@ def validar_cpf(value: Any) -> str:
 
 
 def list_agents(*, squads: list[str] | None = None) -> list[str]:
-    """Lista agentes. Por padrão só squads de parcelamentos (Over 90 / IRPF)."""
+    """Lista agentes dos squads de parcelamentos (Early Stage, Over 90 e IRPF)."""
     if not WPP_CONFIG_PATH.exists():
         return []
     allowed = squads
@@ -418,7 +468,7 @@ def criar_acordo(
     """Cria acordo com campos obrigatórios da operação."""
     agente = _clean_cell(agente)
     ccb = _clean_cell(ccb)
-    produto = _clean_cell(produto)
+    produto = normalizar_produto(produto)
     cpf_fmt = validar_cpf(cpf)
 
     if not agente:
@@ -558,6 +608,7 @@ def criar_acordo(
 
 def enrich_parcela(row: dict[str, Any], today: date | None = None) -> dict[str, Any]:
     item = dict(row)
+    item["produto"] = normalizar_produto(item.get("produto")) or _clean_cell(item.get("produto"))
     venc = _parse_date(item.get("vencimento"))
     item["vencimento_date"] = venc
     item["valor_num"] = float(_parse_money(item.get("valor")))
@@ -784,7 +835,8 @@ def resumo_acordos(*, agente: str | None = None, today: date | None = None) -> l
                 "alerta_label": ALERTA_LABELS.get(alerta, alerta),
                 "ccb": sample.get("ccb") or meta.get("ccb", ""),
                 "cpf": sample.get("cpf") or meta.get("cpf", ""),
-                "produto": sample.get("produto") or meta.get("produto", ""),
+                "produto": normalizar_produto(sample.get("produto") or meta.get("produto", ""))
+                or _clean_cell(sample.get("produto") or meta.get("produto", "")),
                 "agente": sample.get("agente") or meta.get("agente", ""),
                 "formalizacao": sample.get("formalizacao") or meta.get("formalizacao", ""),
                 "valor_total": meta.get("valor_total", ""),
