@@ -1,0 +1,926 @@
+{
+  "id": "proj_5a_1a90_dez_2026",
+  "periodo": "2026-12-01/2026-12-17",
+  "dias_uteis": 13,
+  "dias_excluidos": [],
+  "metodo": "Tentativa = mesmo telefone, mesmo dia, por horario. Atendida = Finalizada. Acordo = is_production. Faixa pela lista. Carteira = media de early.sheets no resumo do dia (lista que subiu, depois de acordo, parcelamento e Monest).",
+  "pessoas_hoje": 10,
+  "cadeira_mes": 8319.9,
+  "marginal": 0.56,
+  "caixa_por_acordo_dia_mes": {
+    "1 a 30": 1492.0,
+    "31 a 90": 1502.0
+  },
+  "du_mes": 22,
+  "discagens_dia": 99645.4,
+  "acordos_dia": 320.31,
+  "agentes_que_atenderam_mediana": 10,
+  "agentes_que_atenderam_media": 9.92,
+  "discagens_por_agente_dia": 10041.8,
+  "carteira_media_dias": 13,
+  "carteira_media": {
+    "1 a 30": 19724,
+    "31 a 60": 11275,
+    "61 a 90": 7686,
+    "31 a 90": 18962,
+    "1 a 90": 38685
+  },
+  "faixas": {
+    "1 a 30": {
+      "telefones": 257381,
+      "telefones_dia": 19798.5,
+      "spins": [
+        {
+          "spin": 1,
+          "discagens": 257381,
+          "discagens_dia": 19798.5,
+          "atendidas": 6240,
+          "atendidas_dia": 480.0,
+          "acordos": 1633,
+          "acordos_dia": 125.62,
+          "pct_atendeu": 2.42,
+          "pct_fechou": 26.2,
+          "taxa_acordo_discagem": 0.006345
+        },
+        {
+          "spin": 2,
+          "discagens": 245658,
+          "discagens_dia": 18896.8,
+          "atendidas": 5321,
+          "atendidas_dia": 409.3,
+          "acordos": 1100,
+          "acordos_dia": 84.62,
+          "pct_atendeu": 2.17,
+          "pct_fechou": 20.7,
+          "taxa_acordo_discagem": 0.004478
+        },
+        {
+          "spin": 3,
+          "discagens": 198985,
+          "discagens_dia": 15306.5,
+          "atendidas": 3555,
+          "atendidas_dia": 273.5,
+          "acordos": 647,
+          "acordos_dia": 49.77,
+          "pct_atendeu": 1.79,
+          "pct_fechou": 18.2,
+          "taxa_acordo_discagem": 0.003252
+        },
+        {
+          "spin": 4,
+          "discagens": 94116,
+          "discagens_dia": 7239.7,
+          "atendidas": 1647,
+          "atendidas_dia": 126.7,
+          "acordos": 222,
+          "acordos_dia": 17.08,
+          "pct_atendeu": 1.75,
+          "pct_fechou": 13.5,
+          "taxa_acordo_discagem": 0.002359
+        },
+        {
+          "spin": 5,
+          "discagens": 20209,
+          "discagens_dia": 1554.5,
+          "atendidas": 365,
+          "atendidas_dia": 28.1,
+          "acordos": 47,
+          "acordos_dia": 3.62,
+          "pct_atendeu": 1.81,
+          "pct_fechou": 12.9,
+          "taxa_acordo_discagem": 0.002326
+        },
+        {
+          "spin": 6,
+          "discagens": 338,
+          "discagens_dia": 26.0,
+          "atendidas": 37,
+          "atendidas_dia": 2.8,
+          "acordos": 2,
+          "acordos_dia": 0.15,
+          "pct_atendeu": 10.95,
+          "pct_fechou": 5.4,
+          "taxa_acordo_discagem": 0.005917
+        },
+        {
+          "spin": 7,
+          "discagens": 204,
+          "discagens_dia": 15.7,
+          "atendidas": 27,
+          "atendidas_dia": 2.1,
+          "acordos": 1,
+          "acordos_dia": 0.08,
+          "pct_atendeu": 13.24,
+          "pct_fechou": 3.7,
+          "taxa_acordo_discagem": 0.004902
+        },
+        {
+          "spin": 8,
+          "discagens": 130,
+          "discagens_dia": 10.0,
+          "atendidas": 34,
+          "atendidas_dia": 2.6,
+          "acordos": 6,
+          "acordos_dia": 0.46,
+          "pct_atendeu": 26.15,
+          "pct_fechou": 17.6,
+          "taxa_acordo_discagem": 0.046154
+        },
+        {
+          "spin": 9,
+          "discagens": 21,
+          "discagens_dia": 1.6,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0.0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0.0
+        },
+        {
+          "spin": 10,
+          "discagens": 0,
+          "discagens_dia": 0.0,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0
+        },
+        {
+          "spin": 11,
+          "discagens": 0,
+          "discagens_dia": 0.0,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0
+        },
+        {
+          "spin": 12,
+          "discagens": 0,
+          "discagens_dia": 0.0,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0
+        }
+      ],
+      "gap_ate_5a": {
+        "1": 0,
+        "2": 11723,
+        "3": 58396,
+        "4": 163265,
+        "5": 237172
+      },
+      "gap_ate_5a_dia": {
+        "1": 0.0,
+        "2": 901.8,
+        "3": 4492.0,
+        "4": 12558.8,
+        "5": 18244.0
+      }
+    },
+    "31 a 90": {
+      "telefones": 249990,
+      "telefones_dia": 19230.0,
+      "spins": [
+        {
+          "spin": 1,
+          "discagens": 249990,
+          "discagens_dia": 19230.0,
+          "atendidas": 3913,
+          "atendidas_dia": 301.0,
+          "acordos": 306,
+          "acordos_dia": 23.54,
+          "pct_atendeu": 1.57,
+          "pct_fechou": 7.8,
+          "taxa_acordo_discagem": 0.001224
+        },
+        {
+          "spin": 2,
+          "discagens": 184961,
+          "discagens_dia": 14227.8,
+          "atendidas": 2643,
+          "atendidas_dia": 203.3,
+          "acordos": 164,
+          "acordos_dia": 12.62,
+          "pct_atendeu": 1.43,
+          "pct_fechou": 6.2,
+          "taxa_acordo_discagem": 0.000887
+        },
+        {
+          "spin": 3,
+          "discagens": 41951,
+          "discagens_dia": 3227.0,
+          "atendidas": 616,
+          "atendidas_dia": 47.4,
+          "acordos": 36,
+          "acordos_dia": 2.77,
+          "pct_atendeu": 1.47,
+          "pct_fechou": 5.8,
+          "taxa_acordo_discagem": 0.000858
+        },
+        {
+          "spin": 4,
+          "discagens": 1427,
+          "discagens_dia": 109.8,
+          "atendidas": 19,
+          "atendidas_dia": 1.5,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 1.33,
+          "pct_fechou": 0.0,
+          "taxa_acordo_discagem": 0.0
+        },
+        {
+          "spin": 5,
+          "discagens": 12,
+          "discagens_dia": 0.9,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0.0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0.0
+        },
+        {
+          "spin": 6,
+          "discagens": 6,
+          "discagens_dia": 0.5,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0.0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0.0
+        },
+        {
+          "spin": 7,
+          "discagens": 1,
+          "discagens_dia": 0.1,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0.0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0.0
+        },
+        {
+          "spin": 8,
+          "discagens": 0,
+          "discagens_dia": 0.0,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0
+        },
+        {
+          "spin": 9,
+          "discagens": 0,
+          "discagens_dia": 0.0,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0
+        },
+        {
+          "spin": 10,
+          "discagens": 0,
+          "discagens_dia": 0.0,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0
+        },
+        {
+          "spin": 11,
+          "discagens": 0,
+          "discagens_dia": 0.0,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0
+        },
+        {
+          "spin": 12,
+          "discagens": 0,
+          "discagens_dia": 0.0,
+          "atendidas": 0,
+          "atendidas_dia": 0.0,
+          "acordos": 0,
+          "acordos_dia": 0.0,
+          "pct_atendeu": 0,
+          "pct_fechou": 0,
+          "taxa_acordo_discagem": 0
+        }
+      ],
+      "gap_ate_5a": {
+        "1": 0,
+        "2": 65029,
+        "3": 208039,
+        "4": 248563,
+        "5": 249978
+      },
+      "gap_ate_5a_dia": {
+        "1": 0.0,
+        "2": 5002.2,
+        "3": 16003.0,
+        "4": 19120.2,
+        "5": 19229.1
+      }
+    }
+  },
+  "listas": {
+    "1 a 30": {
+      "telefones_dia": 19798.5,
+      "discagens_dia": 62849.4,
+      "acordos_dia": 281.38,
+      "na_5a_dia": 1554.5,
+      "pct_na_5a": 7.9,
+      "gap_discagens_dia": 36196.6,
+      "gap_por_spin_dia": {
+        "2": 901.8,
+        "3": 4492.0,
+        "4": 12558.8,
+        "5": 18244.0
+      },
+      "taxa_acordo_discagem": 0.004477,
+      "spins": [
+        {
+          "spin": 1,
+          "discagens_dia": 19798.5,
+          "atendidas_dia": 480.0,
+          "acordos_dia": 125.62,
+          "taxa_acordo_discagem": 0.006345
+        },
+        {
+          "spin": 2,
+          "discagens_dia": 18896.8,
+          "atendidas_dia": 409.3,
+          "acordos_dia": 84.62,
+          "taxa_acordo_discagem": 0.004478
+        },
+        {
+          "spin": 3,
+          "discagens_dia": 15306.5,
+          "atendidas_dia": 273.5,
+          "acordos_dia": 49.77,
+          "taxa_acordo_discagem": 0.003252
+        },
+        {
+          "spin": 4,
+          "discagens_dia": 7239.7,
+          "atendidas_dia": 126.7,
+          "acordos_dia": 17.08,
+          "taxa_acordo_discagem": 0.002359
+        },
+        {
+          "spin": 5,
+          "discagens_dia": 1554.5,
+          "atendidas_dia": 28.1,
+          "acordos_dia": 3.62,
+          "taxa_acordo_discagem": 0.002326
+        }
+      ]
+    },
+    "31 a 60": {
+      "telefones_dia": 11428.9,
+      "discagens_dia": 24557.9,
+      "acordos_dia": 29.77,
+      "na_5a_dia": 0.8,
+      "pct_na_5a": 0.0,
+      "gap_discagens_dia": 32587.1,
+      "gap_por_spin_dia": {
+        "2": 1387.4,
+        "3": 8451.0,
+        "4": 11320.5,
+        "5": 11428.2
+      },
+      "taxa_acordo_discagem": 0.001212,
+      "spins": [
+        {
+          "spin": 1,
+          "discagens_dia": 11428.9,
+          "atendidas_dia": 187.8,
+          "acordos_dia": 17.0,
+          "taxa_acordo_discagem": 0.001487
+        },
+        {
+          "spin": 2,
+          "discagens_dia": 10041.5,
+          "atendidas_dia": 146.3,
+          "acordos_dia": 10.08,
+          "taxa_acordo_discagem": 0.001004
+        },
+        {
+          "spin": 3,
+          "discagens_dia": 2977.9,
+          "atendidas_dia": 44.0,
+          "acordos_dia": 2.69,
+          "taxa_acordo_discagem": 0.000904
+        },
+        {
+          "spin": 4,
+          "discagens_dia": 108.4,
+          "atendidas_dia": 1.5,
+          "acordos_dia": 0.0,
+          "taxa_acordo_discagem": 0.0
+        },
+        {
+          "spin": 5,
+          "discagens_dia": 0.8,
+          "atendidas_dia": 0.0,
+          "acordos_dia": 0.0,
+          "taxa_acordo_discagem": 0.0
+        }
+      ]
+    },
+    "61 a 90": {
+      "telefones_dia": 7801.1,
+      "discagens_dia": 12238.1,
+      "acordos_dia": 9.15,
+      "na_5a_dia": 0.2,
+      "pct_na_5a": 0.0,
+      "gap_discagens_dia": 26767.5,
+      "gap_por_spin_dia": {
+        "2": 3614.8,
+        "3": 7552.0,
+        "4": 7799.7,
+        "5": 7800.9
+      },
+      "taxa_acordo_discagem": 0.000748,
+      "spins": [
+        {
+          "spin": 1,
+          "discagens_dia": 7801.1,
+          "atendidas_dia": 113.2,
+          "acordos_dia": 6.54,
+          "taxa_acordo_discagem": 0.000838
+        },
+        {
+          "spin": 2,
+          "discagens_dia": 4186.2,
+          "atendidas_dia": 57.0,
+          "acordos_dia": 2.54,
+          "taxa_acordo_discagem": 0.000606
+        },
+        {
+          "spin": 3,
+          "discagens_dia": 249.1,
+          "atendidas_dia": 3.4,
+          "acordos_dia": 0.08,
+          "taxa_acordo_discagem": 0.000309
+        },
+        {
+          "spin": 4,
+          "discagens_dia": 1.4,
+          "atendidas_dia": 0.0,
+          "acordos_dia": 0.0,
+          "taxa_acordo_discagem": 0.0
+        },
+        {
+          "spin": 5,
+          "discagens_dia": 0.2,
+          "atendidas_dia": 0.0,
+          "acordos_dia": 0.0,
+          "taxa_acordo_discagem": 0.0
+        }
+      ]
+    }
+  },
+  "dias": [
+    {
+      "data": "2026-12-01",
+      "discagens": 102356,
+      "acordos": 263,
+      "telefones": 33442,
+      "agentes_que_atenderam": 11,
+      "disc_1a30": 63227,
+      "disc_31a90": 39129,
+      "carteira": {
+        "1 a 30": 14845,
+        "31 a 60": 11043,
+        "61 a 90": 7563,
+        "31 a 90": 18606,
+        "1 a 90": 33451
+      }
+    },
+    {
+      "data": "2026-12-02",
+      "discagens": 104151,
+      "acordos": 339,
+      "telefones": 36740,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 63827,
+      "disc_31a90": 40324,
+      "carteira": {
+        "1 a 30": 18296,
+        "31 a 60": 10964,
+        "61 a 90": 7491,
+        "31 a 90": 18455,
+        "1 a 90": 36751
+      }
+    },
+    {
+      "data": "2026-12-03",
+      "discagens": 108311,
+      "acordos": 263,
+      "telefones": 35760,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 66429,
+      "disc_31a90": 41882,
+      "carteira": {
+        "1 a 30": 17369,
+        "31 a 60": 10926,
+        "61 a 90": 7476,
+        "31 a 90": 18402,
+        "1 a 90": 35771
+      }
+    },
+    {
+      "data": "2026-12-04",
+      "discagens": 85201,
+      "acordos": 152,
+      "telefones": 34820,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 52939,
+      "disc_31a90": 32262,
+      "carteira": {
+        "1 a 30": 16818,
+        "31 a 60": 8225,
+        "61 a 90": 6222,
+        "31 a 90": 14447,
+        "1 a 90": 31265
+      }
+    },
+    {
+      "data": "2026-12-07",
+      "discagens": 73602,
+      "acordos": 492,
+      "telefones": 34130,
+      "agentes_que_atenderam": 9,
+      "disc_1a30": 44651,
+      "disc_31a90": 28951,
+      "carteira": {
+        "1 a 30": 17001,
+        "31 a 60": 8756,
+        "61 a 90": 8388,
+        "31 a 90": 17144,
+        "1 a 90": 34145
+      }
+    },
+    {
+      "data": "2026-12-08",
+      "discagens": 86916,
+      "acordos": 300,
+      "telefones": 33389,
+      "agentes_que_atenderam": 9,
+      "disc_1a30": 52753,
+      "disc_31a90": 34163,
+      "carteira": {
+        "1 a 30": 12652,
+        "31 a 60": 12418,
+        "61 a 90": 8339,
+        "31 a 90": 20757,
+        "1 a 90": 33409
+      }
+    },
+    {
+      "data": "2026-12-09",
+      "discagens": 100115,
+      "acordos": 599,
+      "telefones": 47686,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 66935,
+      "disc_31a90": 33180,
+      "carteira": {
+        "1 a 30": 27680,
+        "31 a 60": 12173,
+        "61 a 90": 7904,
+        "31 a 90": 20077,
+        "1 a 90": 47757
+      }
+    },
+    {
+      "data": "2026-12-10",
+      "discagens": 97178,
+      "acordos": 367,
+      "telefones": 45814,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 66363,
+      "disc_31a90": 30815,
+      "carteira": {
+        "1 a 30": 24760,
+        "31 a 60": 12145,
+        "61 a 90": 7799,
+        "31 a 90": 19944,
+        "1 a 90": 44704
+      }
+    },
+    {
+      "data": "2026-12-11",
+      "discagens": 96364,
+      "acordos": 283,
+      "telefones": 43200,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 62019,
+      "disc_31a90": 34345,
+      "carteira": {
+        "1 a 30": 23286,
+        "31 a 60": 12138,
+        "61 a 90": 7793,
+        "31 a 90": 19931,
+        "1 a 90": 43217
+      }
+    },
+    {
+      "data": "2026-12-14",
+      "discagens": 94803,
+      "acordos": 286,
+      "telefones": 41643,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 59839,
+      "disc_31a90": 34964,
+      "carteira": {
+        "1 a 30": 21842,
+        "31 a 60": 12050,
+        "61 a 90": 7764,
+        "31 a 90": 19814,
+        "1 a 90": 41656
+      }
+    },
+    {
+      "data": "2026-12-15",
+      "discagens": 105457,
+      "acordos": 306,
+      "telefones": 41092,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 66556,
+      "disc_31a90": 38901,
+      "carteira": {
+        "1 a 30": 21354,
+        "31 a 60": 11998,
+        "61 a 90": 7749,
+        "31 a 90": 19747,
+        "1 a 90": 41101
+      }
+    },
+    {
+      "data": "2026-12-16",
+      "discagens": 132270,
+      "acordos": 322,
+      "telefones": 40186,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 84493,
+      "disc_31a90": 47777,
+      "carteira": {
+        "1 a 30": 20556,
+        "31 a 60": 11920,
+        "61 a 90": 7726,
+        "31 a 90": 19646,
+        "1 a 90": 40202
+      }
+    },
+    {
+      "data": "2026-12-17",
+      "discagens": 108666,
+      "acordos": 192,
+      "telefones": 39469,
+      "agentes_que_atenderam": 10,
+      "disc_1a30": 67011,
+      "disc_31a90": 41655,
+      "carteira": {
+        "1 a 30": 19948,
+        "31 a 60": 11825,
+        "61 a 90": 7707,
+        "31 a 90": 19532,
+        "1 a 90": 39480
+      }
+    }
+  ],
+  "cenario": {
+    "pessoas_hoje": 10,
+    "pessoas_5": 19,
+    "pessoas_conta": 19.43,
+    "ritmo_discagens_pessoa": 10041.8,
+    "acordos_hoje_dia": 320.3,
+    "acordos_1a5_dia": 319.6,
+    "acordos_5_dia": 378.0,
+    "extra_acordos_dia": 58.4,
+    "mediana_acordos_dia": 300,
+    "caixa_hoje": 478325,
+    "caixa_cenario_5": 565517,
+    "custo_hoje": 83199,
+    "custo_5": 158078,
+    "delta_custo": 74879,
+    "sobra_hoje": 395126,
+    "sobra_5": 407439,
+    "delta_sobra": 12313,
+    "pessoas_6a12": 7,
+    "caixa_6a12": 41542,
+    "custo_6a12": 58239,
+    "delta_sobra_6a12": -16697,
+    "faixas": {
+      "1 a 30": {
+        "fones_dia": 19798.5,
+        "acordos_hoje_dia": 281.4,
+        "acordos_1a5_dia": 280.71,
+        "acordos_5_dia": 331.51,
+        "extra_acordos_dia": 50.8,
+        "caixa_hoje": 419852,
+        "caixa_1a5": 418819,
+        "caixa_5": 494608,
+        "custo_hoje": 41600,
+        "custo_5": 79039,
+        "passo_taxa": 0.778,
+        "extra_6a12_disc_dia": 37761,
+        "extra_6a12_ac_dia": 27.84,
+        "extra_6a12_caixa": 41542,
+        "spins_hoje": [
+          {
+            "spin": 1,
+            "disc_dia": 19798.5,
+            "ac_dia": 125.62,
+            "taxa": 0.006345,
+            "taxa_extra": 0.006345
+          },
+          {
+            "spin": 2,
+            "disc_dia": 18896.8,
+            "ac_dia": 84.62,
+            "taxa": 0.004478,
+            "taxa_extra": 0.004478
+          },
+          {
+            "spin": 3,
+            "disc_dia": 15306.5,
+            "ac_dia": 49.77,
+            "taxa": 0.003252,
+            "taxa_extra": 0.003252
+          },
+          {
+            "spin": 4,
+            "disc_dia": 7239.7,
+            "ac_dia": 17.08,
+            "taxa": 0.002359,
+            "taxa_extra": 0.002359
+          },
+          {
+            "spin": 5,
+            "disc_dia": 1554.5,
+            "ac_dia": 3.62,
+            "taxa": 0.002329,
+            "taxa_extra": 0.002329
+          },
+          {
+            "spin": 6,
+            "disc_dia": 26.0,
+            "ac_dia": 0.15,
+            "taxa": 0.005917,
+            "taxa_extra": null
+          },
+          {
+            "spin": 7,
+            "disc_dia": 15.7,
+            "ac_dia": 0.08,
+            "taxa": 0.004902,
+            "taxa_extra": null
+          },
+          {
+            "spin": 8,
+            "disc_dia": 10.0,
+            "ac_dia": 0.46,
+            "taxa": 0.046154,
+            "taxa_extra": null
+          }
+        ],
+        "custo_6a12": 29120,
+        "pessoas_alem_das_19": 7
+      },
+      "31 a 90": {
+        "fones_dia": 19230.0,
+        "acordos_hoje_dia": 38.93,
+        "acordos_1a5_dia": 38.93,
+        "acordos_5_dia": 46.52,
+        "extra_acordos_dia": 7.59,
+        "caixa_hoje": 58473,
+        "caixa_1a5": 58473,
+        "caixa_5": 69876,
+        "custo_hoje": 41600,
+        "custo_5": 79039,
+        "passo_taxa": 1.0,
+        "extra_6a12_disc_dia": 36676,
+        "extra_6a12_ac_dia": 0.0,
+        "extra_6a12_caixa": 0,
+        "spins_hoje": [
+          {
+            "spin": 1,
+            "disc_dia": 19230.0,
+            "ac_dia": 23.54,
+            "taxa": 0.001224,
+            "taxa_extra": 0.001224
+          },
+          {
+            "spin": 2,
+            "disc_dia": 14227.7,
+            "ac_dia": 12.62,
+            "taxa": 0.000887,
+            "taxa_extra": 0.000887
+          },
+          {
+            "spin": 3,
+            "disc_dia": 3227.0,
+            "ac_dia": 2.77,
+            "taxa": 0.000858,
+            "taxa_extra": 0.000858
+          },
+          {
+            "spin": 4,
+            "disc_dia": 109.8,
+            "ac_dia": 0.0,
+            "taxa": 0.0,
+            "taxa_extra": 0.0
+          },
+          {
+            "spin": 5,
+            "disc_dia": 1.0,
+            "ac_dia": 0.0,
+            "taxa": 0.0,
+            "taxa_extra": 0.0
+          },
+          {
+            "spin": 6,
+            "disc_dia": 0.5,
+            "ac_dia": 0.0,
+            "taxa": 0.0,
+            "taxa_extra": null
+          },
+          {
+            "spin": 7,
+            "disc_dia": 0.1,
+            "ac_dia": 0.0,
+            "taxa": 0.0,
+            "taxa_extra": null
+          },
+          {
+            "spin": 8,
+            "disc_dia": 0.0,
+            "ac_dia": 0.0,
+            "taxa": 0.0,
+            "taxa_extra": null
+          }
+        ],
+        "custo_6a12": 29120,
+        "pessoas_alem_das_19": 7
+      }
+    },
+    "listas": [
+      {
+        "lista": "1 a 30",
+        "telefones_dia": 19798.5,
+        "pct_na_5a": 7.9,
+        "gap_discagens_dia": 36196.6,
+        "extra_acordos_dia": 50.8
+      },
+      {
+        "lista": "31 a 60",
+        "telefones_dia": 11428.9,
+        "pct_na_5a": 0.0,
+        "gap_discagens_dia": 32587.1,
+        "extra_acordos_dia": 5.06
+      },
+      {
+        "lista": "61 a 90",
+        "telefones_dia": 7801.1,
+        "pct_na_5a": 0.0,
+        "gap_discagens_dia": 26767.5,
+        "extra_acordos_dia": 2.53
+      }
+    ]
+  }
+}
